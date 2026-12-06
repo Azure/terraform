@@ -1,3 +1,70 @@
+## 06 Dec 26 00:18 UTC
+
+Success: false
+
+### Versions
+
+Terraform v1.14.8
+on linux_amd64
++ provider registry.terraform.io/azure/azapi v2.14.0
++ provider registry.terraform.io/hashicorp/random v3.9.1
+
+### Error
+
+Error:
+	Error Trace:	/home/runtimeuser/go/pkg/mod/github.com/gruntwork-io/terratest@v0.48.1/modules/terraform/apply.go:34
+	            				/home/runtimeuser/go/pkg/mod/github.com/!azure/terraform-module-test-helper@v0.31.0/e2etest.go:111
+	            				/home/runtimeuser/go/pkg/mod/github.com/!azure/terraform-module-test-helper@v0.31.0/e2etest.go:91
+	            				/home/runtimeuser/go/pkg/mod/github.com/!azure/terraform-module-test-helper@v0.31.0/e2etest.go:59
+	            				/home/runtimeuser/go/pkg/mod/github.com/!azure/terraform-module-test-helper@v0.31.0/e2etest.go:55
+	            				/src/test/e2e/quickstart_test.go:53
+	Error:      	Received unexpected error:
+	            	FatalError{Underlying: error while running command: exit status 1; [31m╷[0m[0m
+	            	[31m│[0m [0m[1m[31mError: [0m[0m[1mFailed to retrieve resource[0m
+	            	[31m│[0m [0m
+	            	[31m│[0m [0m[0m  with azapi_resource.resource_group,
+	            	[31m│[0m [0m  on main.tf line 31, in resource "azapi_resource" "resource_group":
+	            	[31m│[0m [0m  31: resource "azapi_resource" "resource_group" [4m{[0m[0m
+	            	[31m│[0m [0m
+	            	[31m│[0m [0mchecking for presence of existing Resource: (ResourceId
+	            	[31m│[0m [0m"/subscriptions/e4b62b3b-7634-4972-8bbe-5d7197159f26/resourceGroups/rg-aks-network-isolated-mp4dt9"
+	            	[31m│[0m [0m/ Api Version "2024-03-01"): ChainedTokenCredential: failed to acquire a
+	            	[31m│[0m [0mtoken.
+	            	[31m│[0m [0mAttempted credentials:
+	            	[31m│[0m [0m	ClientAssertionCredential authentication failed. 
+	            	[31m│[0m [0m		GET
+	            	[31m│[0m [0mhttps://login.microsoftonline.com/4f00b3b6-2940-4f2c-b037-94637c180d30/v2.0/.well-known/openid-configuration
+	            	[31m│[0m [0m
+	            	[31m│[0m [0m--------------------------------------------------------------------------------
+	            	[31m│[0m [0m		RESPONSE 400: 400 Bad Request
+	            	[31m│[0m [0m
+	            	[31m│[0m [0m--------------------------------------------------------------------------------
+	            	[31m│[0m [0m		{
+	            	[31m│[0m [0m		  "error": "invalid_tenant",
+	            	[31m│[0m [0m		  "error_description": "AADSTS90002: Tenant
+	            	[31m│[0m [0m'4f00b3b6-2940-4f2c-b037-94637c180d30' not found. Check to make sure you
+	            	[31m│[0m [0mhave the correct tenant ID and are signing into the correct cloud. Check
+	            	[31m│[0m [0mwith your subscription administrator, this may happen if there are no
+	            	[31m│[0m [0mactive subscriptions for the tenant. Trace ID:
+	            	[31m│[0m [0m3250d1e7-4c71-4478-b41c-09da13cc7503 Correlation ID:
+	            	[31m│[0m [0mef5cc785-ae50-4389-85d0-40e6b8657d18 Timestamp: 2026-12-06 00:18:03Z",
+	            	[31m│[0m [0m		  "error_codes": [
+	            	[31m│[0m [0m		    90002
+	            	[31m│[0m [0m		  ],
+	            	[31m│[0m [0m		  "timestamp": "2026-12-06 00:18:03Z",
+	            	[31m│[0m [0m		  "trace_id": "3250d1e7-4c71-4478-b41c-09da13cc7503",
+	            	[31m│[0m [0m		  "correlation_id": "ef5cc785-ae50-4389-85d0-40e6b8657d18",
+	            	[31m│[0m [0m		  "error_uri": "https://login.microsoftonline.com/error?code=90002"
+	            	[31m│[0m [0m		}
+	            	[31m│[0m [0m
+	            	[31m│[0m [0m--------------------------------------------------------------------------------
+	            	[31m╵[0m[0m}
+	Test:       	Test_Quickstarts/quickstart/101-aks-network-isolated
+
+FailNow
+
+---
+
 ## 29 Nov 26 00:14 UTC
 
 Success: false
