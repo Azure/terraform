@@ -226,8 +226,8 @@ Terraform will perform the following actions:
       + principal_id                     = (known after apply)
       + principal_type                   = (known after apply)
       + role_definition_id               = (known after apply)
-      + role_definition_name             = "Reader"
-      + scope                            = "/subscriptions/b0e04a4a-a321-4b66-b8fd-13715262ba3c/resourceGroups/demo-tfquickstart-dev-rg/providers/Microsoft.Web/serverFarms/tfq-demo-tfquickstart-dev-app"
+      + role_definition_name             = "AcrPull"
+      + scope                            = (known after apply)
       + skip_service_principal_aad_check = (known after apply)
     }
 
