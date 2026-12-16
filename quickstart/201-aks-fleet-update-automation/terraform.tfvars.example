@@ -6,7 +6,7 @@ fleet_name                = null
 auto_upgrade_profile_name = null
 
 # Auto-upgrade profile configuration.
-auto_upgrade_channel  = "Stable" # Rapid, Stable, NodeImage, TargetKubernetesVersion
+auto_upgrade_channel  = "Stable" # Rapid, Stable, NodeImage, TargetKubernetesVersion, SecurityPatch
 node_image_selection  = "Latest" # Latest or Consistent
 auto_upgrade_disabled = false
 

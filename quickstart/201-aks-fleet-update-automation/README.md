@@ -50,4 +50,4 @@ target_kubernetes_version = "1.31"
 long_term_support         = true
 ```
 
-`targetKubernetesVersion` is sent to the API only on the `TargetKubernetesVersion` channel and is omitted for `Rapid`, `Stable`, and `NodeImage`. `long_term_support` can only be enabled on the `TargetKubernetesVersion` channel.
+`targetKubernetesVersion` is sent to the API only on the `TargetKubernetesVersion` channel and is omitted for `Rapid`, `Stable`, `NodeImage`, and `SecurityPatch`. `nodeImageSelection` is omitted on the `NodeImage` and `SecurityPatch` channels. `long_term_support` can only be enabled on the `TargetKubernetesVersion` channel.
