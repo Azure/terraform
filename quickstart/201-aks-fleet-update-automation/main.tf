@@ -12,11 +12,14 @@ locals {
   auto_upgrade_profile_name = coalesce(var.auto_upgrade_profile_name, "stable-profile-${random_string.suffix.result}")
 
   # targetKubernetesVersion is only valid on the TargetKubernetesVersion channel.
+  # nodeImageSelection must be omitted when channel is "NodeImage" or "SecurityPatch". Consistent image is applied for NodeImage, and is not applicable for SecurityPatch.
   auto_upgrade_properties = merge(
     {
       channel         = var.auto_upgrade_channel
       disabled        = var.auto_upgrade_disabled
       longTermSupport = var.long_term_support
+    },
+    contains(["NodeImage", "SecurityPatch"], var.auto_upgrade_channel) ? {} : {
       nodeImageSelection = {
         type = var.node_image_selection
       }
@@ -40,9 +43,8 @@ resource "azurerm_kubernetes_fleet_manager" "example" {
   tags                = var.tags
 }
 
-# autoUpgradeProfiles is only available on the preview API version, which requires schema validation to be disabled.
 resource "azapi_resource" "auto_upgrade_profile" {
-  type                      = "Microsoft.ContainerService/fleets/autoUpgradeProfiles@2025-04-01-preview"
+  type                      = "Microsoft.ContainerService/fleets/autoUpgradeProfiles@2026-11-02-preview"
   name                      = local.auto_upgrade_profile_name
   parent_id                 = azurerm_kubernetes_fleet_manager.example.id
   schema_validation_enabled = false

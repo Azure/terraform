@@ -1,0 +1,8 @@
+{
+  "$schema": "../../.github/schemas/quickstart-metadata.schema.json",
+  "testResult": {
+    "correlationId": "ce31bb2b-0f74-4499-8b71-0edb91a4bee9",
+    "timestamp": "2026-12-16T03:26:13Z",
+    "terraformVersion": "1.17.0"
+  }
+}

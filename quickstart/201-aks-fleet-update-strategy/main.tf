@@ -24,29 +24,51 @@ resource "azurerm_kubernetes_fleet_manager" "example" {
   tags                = var.tags
 }
 
-resource "azurerm_kubernetes_fleet_update_strategy" "example" {
-  name                        = var.update_strategy_name
-  kubernetes_fleet_manager_id = azurerm_kubernetes_fleet_manager.example.id
+resource "azapi_resource" "update_strategy" {
+  type                      = "Microsoft.ContainerService/fleets/updateStrategies@2026-11-02-preview"
+  name                      = var.update_strategy_name
+  parent_id                 = azurerm_kubernetes_fleet_manager.example.id
+  schema_validation_enabled = false
 
-  stage {
-    name = "stage-1"
-
-    group {
-      name = "group-1"
-    }
-
-    group {
-      name = "group-2"
-    }
-
-    after_stage_wait_in_seconds = 300
-  }
-
-  stage {
-    name = "stage-2"
-
-    group {
-      name = "group-3"
+  body = {
+    properties = {
+      strategy = {
+        stages = [
+          {
+            name = "staging"
+            memberSelector = {
+              byLabel = "env=staging"
+            }
+            afterStageWaitInSeconds = 300
+          },
+          {
+            name = "production"
+            memberSelector = {
+              byLabel = "env=production"
+            }
+            beforeGates = [
+              {
+                displayName = "Approve production updates"
+                type        = "Approval"
+              }
+            ]
+            groups = [
+              {
+                name = "frontend"
+                memberSelector = {
+                  byLabel = "tier=frontend"
+                }
+              },
+              {
+                name = "backend"
+                memberSelector = {
+                  byLabel = "tier=backend"
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   }
 }
