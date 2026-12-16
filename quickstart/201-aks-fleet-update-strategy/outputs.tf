@@ -15,5 +15,5 @@ output "fleet_manager_name" {
 
 output "update_strategy_id" {
   description = "Resource ID of the Fleet update strategy."
-  value       = azurerm_kubernetes_fleet_update_strategy.example.id
+  value       = azapi_resource.update_strategy.id
 }

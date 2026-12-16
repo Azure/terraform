@@ -4,7 +4,7 @@ locals {
 
 # Fleet Resource
 resource "azapi_resource" "fleet" {
-  type      = "Microsoft.ContainerService/fleets@2025-03-01"
+  type      = "Microsoft.ContainerService/fleets@2026-11-02-preview"
   name      = local.fleet_name
   location  = azurerm_resource_group.fleet_rg.location
   parent_id = azurerm_resource_group.fleet_rg.id
@@ -30,14 +30,16 @@ resource "azapi_resource" "fleet" {
 resource "azapi_resource" "fleet_members" {
   count = 3
 
-  type      = "Microsoft.ContainerService/fleets/members@2025-03-01"
+  type      = "Microsoft.ContainerService/fleets/members@2026-11-02-preview"
   name      = "member-${count.index + 1}"
   parent_id = azapi_resource.fleet.id
 
   body = {
     properties = {
       clusterResourceId = azurerm_kubernetes_cluster.member_clusters[count.index].id
-      group             = count.index == 0 ? "staging" : "production"
+      labels = {
+        env = count.index == 0 ? "staging" : "production"
+      }
     }
   }
 
@@ -49,7 +51,7 @@ resource "azapi_resource" "fleet_members" {
 
 # Fleet Update Strategy
 resource "azapi_resource" "update_strategy" {
-  type      = "Microsoft.ContainerService/fleets/updateStrategies@2025-03-01"
+  type      = "Microsoft.ContainerService/fleets/updateStrategies@2026-11-02-preview"
   name      = var.update_strategy_name
   parent_id = azapi_resource.fleet.id
 
@@ -62,6 +64,9 @@ resource "azapi_resource" "update_strategy" {
             groups = [
               {
                 name = "staging"
+                memberSelector = {
+                  byLabel = "env=staging"
+                }
               }
             ]
             afterStageWaitInSeconds = 1800 # 30 minutes wait
@@ -71,6 +76,9 @@ resource "azapi_resource" "update_strategy" {
             groups = [
               {
                 name = "production"
+                memberSelector = {
+                  byLabel = "env=production"
+                }
               }
             ]
           }
@@ -82,9 +90,31 @@ resource "azapi_resource" "update_strategy" {
   depends_on = [azapi_resource.fleet_members]
 }
 
+# Fleet Update Run
+resource "azapi_resource" "update_run" {
+  type      = "Microsoft.ContainerService/fleets/updateRuns@2026-11-02-preview"
+  name      = var.update_run_name
+  parent_id = azapi_resource.fleet.id
+
+  body = {
+    properties = {
+      updateStrategyId = azapi_resource.update_strategy.id
+      managedClusterUpdate = {
+        upgrade = {
+          type              = "Full"
+          kubernetesVersion = var.update_run_kubernetes_version
+        }
+        nodeImageSelection = {
+          type = "Consistent"
+        }
+      }
+    }
+  }
+}
+
 # Fleet Auto-Upgrade Profile
 resource "azapi_resource" "autoupgrade_profile" {
-  type      = "Microsoft.ContainerService/fleets/autoUpgradeProfiles@2025-03-01"
+  type      = "Microsoft.ContainerService/fleets/autoUpgradeProfiles@2026-11-02-preview"
   name      = var.autoupgrade_profile_name
   parent_id = azapi_resource.fleet.id
 

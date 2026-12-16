@@ -8,9 +8,9 @@ member_cluster_names = []
 
 # Kubernetes Versions
 kubernetes_versions = {
-  member1 = "1.33"  # Staging
-  member2 = "1.32" # Production
-  member3 = "1.32" # Production
+  member1 = "1.37" # Staging
+  member2 = "1.36" # Production
+  member3 = "1.36" # Production
 }
 
 # Node Configuration
@@ -18,9 +18,11 @@ node_vm_size      = "Standard_D2s_v3"
 member_node_count = 1
 
 # Fleet Configuration
-update_strategy_name     = "example-update-strategy"
-autoupgrade_profile_name = "example-autoupgrade-profile"
-autoupgrade_channel      = "Stable"  # Options: Rapid, Stable, NodeImage
+update_strategy_name          = "example-update-strategy"
+update_run_name               = "example-update-run"
+update_run_kubernetes_version = "1.37"
+autoupgrade_profile_name      = "example-autoupgrade-profile"
+autoupgrade_channel           = "Stable"  # Options: Rapid, Stable, NodeImage
 
 # Tags
 tags = {

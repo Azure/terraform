@@ -3,5 +3,5 @@ output "resource_group_name" {
 }
 
 output "fleet_name" {
-  value = azurerm_kubernetes_fleet_manager.fleet.name
+  value = azapi_resource.fleet.name
 }

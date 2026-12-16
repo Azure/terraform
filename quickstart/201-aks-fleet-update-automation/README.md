@@ -4,9 +4,6 @@ This template creates an Azure Kubernetes Fleet Manager and configures a Fleet a
 
 The profile defaults to the `Stable` channel with `Latest` node image selection and is enabled. Both the node image selection strategy (`Latest` or `Consistent`) and the enabled/disabled state are configurable through variables.
 
-> [!NOTE]
-> `Microsoft.ContainerService/fleets/autoUpgradeProfiles` is created through the AzAPI provider using the `2025-04-01-preview` API version, so `schema_validation_enabled` is set to `false`.
-
 ## Terraform resource types
 
 - [random_string](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string)
@@ -42,12 +39,14 @@ terraform apply
 
 To wait for the same node image version to be available across all member cluster regions, set `node_image_selection = "Consistent"` and reapply. To stop the profile from creating new update runs, set `auto_upgrade_disabled = true` and reapply.
 
-To pin the fleet to a specific Kubernetes version, set `auto_upgrade_channel = "TargetKubernetesVersion"` and supply `target_kubernetes_version` in `major.minor` format:
+To pin the fleet updates to a specific Kubernetes minor version, set `auto_upgrade_channel = "TargetKubernetesVersion"` and supply `target_kubernetes_version` in `major.minor` format:
 
 ```hcl
 auto_upgrade_channel      = "TargetKubernetesVersion"
-target_kubernetes_version = "1.31"
+target_kubernetes_version = "1.37"
 long_term_support         = true
 ```
 
-`targetKubernetesVersion` is sent to the API only on the `TargetKubernetesVersion` channel and is omitted for `Rapid`, `Stable`, `NodeImage`, and `SecurityPatch`. `nodeImageSelection` is omitted on the `NodeImage` and `SecurityPatch` channels. `long_term_support` can only be enabled on the `TargetKubernetesVersion` channel.
+`targetKubernetesVersion` is sent to the API only on the `TargetKubernetesVersion` channel and is omitted for `Rapid`, `Stable`, `NodeImage`, and `SecurityPatch`. 
+`nodeImageSelection` is omitted on the `NodeImage` and `SecurityPatch` channels.
+`long_term_support` can only be enabled on the `TargetKubernetesVersion` channel.

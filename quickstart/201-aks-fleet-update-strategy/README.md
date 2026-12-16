@@ -1,13 +1,20 @@
 # Azure Kubernetes Fleet Manager Update Strategy
 
-This template creates an Azure Kubernetes Fleet Manager and defines a reusable Fleet update strategy using Terraform. The update strategy demonstrates staged multi-cluster update configuration with two groups in the first stage, a wait period after the first stage, and one group in the second stage.
+This template creates an Azure Kubernetes Fleet Manager and defines a reusable Fleet update strategy using the `2026-11-02-preview` API. It selects members by labels in two stages:
+
+- The staging stage selects members labeled `env=staging`, then waits 300 seconds.
+- The production stage selects members labeled `env=production` and requires approval before it starts. Its frontend and backend groups select members with `tier=frontend` and `tier=backend`, respectively, and run in parallel.
+
+The sample doesn't create member clusters or start an update run. Join clusters to the fleet and apply the matching labels to fleet members before using the strategy. Production members must match both the stage and a group selector. See [Fleet member labels](https://learn.microsoft.com/azure/kubernetes-fleet/update-create-update-strategy#create-an-update-strategy-using-member-selectors) and [approval gates](https://learn.microsoft.com/azure/kubernetes-fleet/update-strategies-gates-approvals) for details.
+
+The strategy resource has changed from AzureRM to AzAPI. If you previously deployed this sample, migrate the existing strategy in Terraform state to the AzAPI resource before applying; otherwise Terraform may attempt to replace it.
 
 ## Terraform resource types
 
 - [random_string](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string)
 - [azurerm_resource_group](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group)
 - [azurerm_kubernetes_fleet_manager](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_fleet_manager)
-- [azurerm_kubernetes_fleet_update_strategy](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_fleet_update_strategy)
+- [azapi_resource](https://registry.terraform.io/providers/Azure/azapi/latest/docs/resources/resource)
 
 ## Variables
 

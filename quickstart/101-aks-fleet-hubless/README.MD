@@ -1,12 +1,15 @@
 # Hubless Azure Kubernetes Fleet Manager (Fleet)
 
-This template deploys a fleet without a hubcluster.
+This template deploys a fleet without a hub cluster using the AzAPI `2026-11-02-preview` API.
+
+If you previously deployed this sample with AzureRM, migrate the existing fleet in Terraform state to the AzAPI resource before applying; otherwise Terraform may attempt to replace it.
 
 ## Terraform resource types
  
 - [random_pet](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet)
+- [random_string](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string)
 - [azurerm_resource_group](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group)
-- [azurerm_kubernetes_fleet_manager](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_fleet_manager)
+- [azapi_resource](https://registry.terraform.io/providers/Azure/azapi/latest/docs/resources/resource)
  
 ## Variables
  
