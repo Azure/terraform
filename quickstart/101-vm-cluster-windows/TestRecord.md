@@ -1,3 +1,34 @@
+## 27 Dec 26 00:10 UTC
+
+Success: false
+
+### Versions
+
+
+
+### Error
+
+Initializing the backend...
+Initializing modules...
+
+Error: Module not found
+
+  on main.tf line 32:
+  32: module "windows_server" {
+
+Module "windows_server" (from main.tf:32) cannot be found in the module
+registry at registry.terraform.io.
+
+Error: Module not found
+
+  on main.tf line 48:
+  48: module "network" {
+
+Module "network" (from main.tf:48) cannot be found in the module registry at
+registry.terraform.io.
+
+---
+
 ## 20 Dec 26 00:13 UTC
 
 Success: false
