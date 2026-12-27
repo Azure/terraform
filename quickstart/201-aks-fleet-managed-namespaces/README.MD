@@ -20,4 +20,4 @@ This template creates and configures a Managed Fleet Namespace for Azure Kuberne
 
 ## Example
 
-To see how to run this example, see [Terraform Azure Kubernetes Fleet Manager Managed Namespaces quickstart](https://learn.microsoft.com/en-us/azure/aks/fleet-namespaces).
+To see how to run this example, see [Create and configure Managed Fleet Namespaces](https://learn.microsoft.com/azure/kubernetes-fleet/howto-managed-namespaces?pivots=terraform).

@@ -14,9 +14,13 @@ resource "random_string" "fleet_name" {
   upper   = false
 }
 
-resource "azurerm_kubernetes_fleet_manager" "fleet" {
+resource "azapi_resource" "fleet" {
+  type      = "Microsoft.ContainerService/fleets@2026-11-02-preview"
+  location  = azurerm_resource_group.fleet_rg.location
+  name      = coalesce(var.fleet_name, random_string.fleet_name.result)
+  parent_id = azurerm_resource_group.fleet_rg.id
 
-  location            = azurerm_resource_group.fleet_rg.location
-  name                = coalesce(var.fleet_name, random_string.fleet_name.result)
-  resource_group_name = azurerm_resource_group.fleet_rg.name
+  body = {
+    properties = {}
+  }
 }

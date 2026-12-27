@@ -9,7 +9,7 @@ locals {
 }
 
 resource "azapi_resource" "managed_fleet_namespace" {
-  type      = "Microsoft.ContainerService/fleets/managedNamespaces@2025-08-01-preview"
+  type      = "Microsoft.ContainerService/fleets/managedNamespaces@2026-11-02-preview"
   name      = var.managed_namespace_name
   parent_id = local.fleet_id
   location  = data.azurerm_resource_group.fleet_rg.location

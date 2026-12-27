@@ -28,8 +28,8 @@ variable "auto_upgrade_channel" {
   default     = "Stable"
 
   validation {
-    condition     = contains(["Rapid", "Stable", "NodeImage", "TargetKubernetesVersion"], var.auto_upgrade_channel)
-    error_message = "Auto-upgrade channel must be one of: Rapid, Stable, NodeImage, TargetKubernetesVersion."
+    condition     = contains(["Rapid", "Stable", "NodeImage", "TargetKubernetesVersion", "SecurityPatch"], var.auto_upgrade_channel)
+    error_message = "Auto-upgrade channel must be one of: Rapid, Stable, NodeImage, TargetKubernetesVersion, SecurityPatch."
   }
 }
 
@@ -51,11 +51,11 @@ variable "target_kubernetes_version" {
 
 variable "node_image_selection" {
   type        = string
-  description = "Node image selection type. Latest uses the newest image per region; Consistent waits for the same image version across all member regions."
+  description = "Node image selection type, ignored when auto_upgrade_channel is NodeImage or SecurityPatch. Latest uses the newest image per region; Consistent waits for the same image version across all member regions."
   default     = "Latest"
 
   validation {
-    condition     = contains(["Latest", "Consistent"], var.node_image_selection)
+    condition     = contains(["NodeImage", "SecurityPatch"], var.auto_upgrade_channel) || contains(["Latest", "Consistent"], var.node_image_selection)
     error_message = "Node image selection must be either Latest or Consistent."
   }
 }

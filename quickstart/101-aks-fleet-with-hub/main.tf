@@ -23,7 +23,7 @@ locals {
 # which the plain azurerm_kubernetes_fleet_manager resource cannot provision because
 # its hub_profile attribute is deprecated and is no longer sent to the API.
 resource "azapi_resource" "fleet" {
-  type      = "Microsoft.ContainerService/fleets@2025-03-01"
+  type      = "Microsoft.ContainerService/fleets@2026-11-02-preview"
   name      = local.fleet_name
   location  = azurerm_resource_group.fleet_rg.location
   parent_id = azurerm_resource_group.fleet_rg.id
